@@ -1,0 +1,97 @@
+{
+  "request": "Book a table at Luna Verde for four people on May 9th, 2027.",
+  "tools": [
+    {
+      "name": "find_table",
+      "description": "Look up free tables at a restaurant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City and state, such as Austin, TX"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day of the visit, YYYY-MM-DD"
+          },
+          "guests": {
+            "type": "integer"
+          },
+          "seating": {
+            "type": "string",
+            "enum": [
+              "indoor",
+              "patio",
+              "bar"
+            ],
+            "default": "indoor"
+          }
+        },
+        "required": [
+          "city",
+          "date",
+          "guests"
+        ]
+      }
+    },
+    {
+      "name": "book_table",
+      "description": "Book a table at a restaurant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "restaurant": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day of the visit, YYYY-MM-DD"
+          },
+          "guests": {
+            "type": "integer"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number of the guest"
+          }
+        },
+        "required": [
+          "restaurant",
+          "date",
+          "guests"
+        ]
+      }
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Cancel a restaurant booking.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string"
+          },
+          "refund": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "booking_id"
+        ]
+      }
+    }
+  ],
+  "calls": [
+    {
+      "name": "book_table",
+      "arguments": {
+        "restaurant": "Luna Verde",
+        "date": "2027-05-09",
+        "guests": 4,
+        "phone": "512-555-0142"
+      }
+    }
+  ]
+}

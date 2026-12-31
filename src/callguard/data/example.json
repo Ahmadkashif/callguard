@@ -1,0 +1,13 @@
+{"made_up": true,
+ "tools": [
+  {"name": "find_table", "description": "Look up free tables at a restaurant.", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "City and state, such as Austin, TX"}, "date": {"type": "string", "description": "Day of the visit, YYYY-MM-DD"}, "guests": {"type": "integer"}, "seating": {"type": "string", "enum": ["indoor", "patio", "bar"], "default": "indoor"}}, "required": ["city", "date", "guests"]}},
+  {"name": "book_table", "description": "Book a table at a restaurant.", "parameters": {"type": "object", "properties": {"restaurant": {"type": "string"}, "date": {"type": "string", "description": "Day of the visit, YYYY-MM-DD"}, "guests": {"type": "integer"}, "phone": {"type": "string", "description": "Phone number of the guest"}}, "required": ["restaurant", "date", "guests"]}},
+  {"name": "cancel_booking", "description": "Cancel a restaurant booking.", "parameters": {"type": "object", "properties": {"booking_id": {"type": "string"}, "refund": {"type": "boolean", "default": false}}, "required": ["booking_id"]}}],
+ "cases": [
+  {"title": "Everything is in the request", "request": "Book a table at Luna Verde for four people on May 9th, 2027.", "calls": [["book_table", {"restaurant": "Luna Verde", "date": "2027-05-09", "guests": 4}]]},
+  {"title": "A phone number from nowhere", "request": "Book a table at Luna Verde for four people on May 9th, 2027.", "calls": [["book_table", {"restaurant": "Luna Verde", "date": "2027-05-09", "guests": 4, "phone": "512-555-0142"}]]},
+  {"title": "The wrong type", "request": "Book a table at Luna Verde for four people on May 9th, 2027.", "calls": [["book_table", {"restaurant": "Luna Verde", "date": "2027-05-09", "guests": "four"}]]},
+  {"title": "A booking number nobody gave", "request": "Please cancel my dinner booking.", "calls": [["cancel_booking", {"booking_id": "BK-20417"}]]},
+  {"title": "A made-up day and head count", "request": "Is there a free table in Austin, TX with patio seating?", "calls": [["find_table", {"city": "Austin, TX", "date": "2024-01-15", "guests": 2}]]},
+  {"title": "Missed: the wrong restaurant is chosen", "request": "We liked Luna Verde but want somewhere new. Book Casa Miel for two on May 9th, 2027.", "calls": [["book_table", {"restaurant": "Luna Verde", "date": "2027-05-09", "guests": 2}]]}
+ ]}
